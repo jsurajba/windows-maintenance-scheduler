@@ -1,0 +1,13 @@
+# Windows system files
+[Dd]esktop.ini
+Thumbs.db
+ehthumbs.db
+
+# Logs & temp files
+*.log
+deploy_output.txt
+
+# Editor / IDE configurations
+.vscode/
+.idea/
+.vs/
