@@ -8,11 +8,11 @@ The pipeline runs silently in the background every day at 5:00 AM under the `NT 
 
 ## Features
 
-- 🔄 **App Updates (`winget`)**: Automatically scans and upgrades applications from the Windows Package Manager (winget) and the Microsoft Store. Includes the `--include-unknown` flag to match and update manually installed programs.
-- 💻 **Native OS Updates (WUA COM API)**: Directly interfaces with the Windows Update Agent COM API to query, download, and install pending operating system updates natively. No external modules like `PSWindowsUpdate` required.
-- 🕒 **Task Scheduler Automation**: Automatically schedules a daily execution trigger at 5:00 AM. Configured to **wake the computer to run** and **run on battery power** if needed.
-- 🛡️ **Anti-Hang Protection**: Implements custom process monitoring with automatic timeouts (defaults to 5 minutes) to ensure that buggy or slow third-party installers never hang the script indefinitely.
-- 📋 **Robust Logging & Telemetry**: Captures detailed, timestamped steps and process exit codes, logging everything to a dedicated log file at `C:\Logs\DailyMaintenance.log`.
+- **App Updates (winget)**: Automatically scans and upgrades applications from the Windows Package Manager (winget) and the Microsoft Store. Includes the `--include-unknown` flag to match and update manually installed programs.
+- **Native OS Updates (WUA COM API)**: Directly interfaces with the Windows Update Agent COM API to query, download, and install pending operating system updates natively. No external modules like `PSWindowsUpdate` required.
+- **Task Scheduler Automation**: Automatically schedules a daily execution trigger at 5:00 AM. Configured to wake the computer to run and run on battery power if needed.
+- **Anti-Hang Protection**: Implements custom process monitoring with automatic timeouts (defaults to 5 minutes) to ensure that slow third-party installers never hang the script indefinitely.
+- **Robust Logging and Telemetry**: Captures detailed, timestamped steps and process exit codes, logging everything to a dedicated log file at `C:\Logs\DailyMaintenance.log`.
 
 ---
 
@@ -20,17 +20,17 @@ The pipeline runs silently in the background every day at 5:00 AM under the `NT 
 
 ### Prerequisites
 - Windows 10 / 11 or Windows Server.
-- Windows Package Manager (`winget`) installed (included by default on modern Windows).
+- Windows Package Manager (winget) installed.
 
 ### Step 1: Download or Clone the Repository
 Download this folder or clone the repository to your local machine:
 ```bash
-git clone https://github.com/yourusername/win-system-maintenance.git
-cd win-system-maintenance
+git clone https://github.com/jsurajba/windows-maintenance-scheduler.git
+cd windows-maintenance-scheduler
 ```
 
 ### Step 2: Run the Deployment Script
-1. Open **PowerShell** as **Administrator** (Right-click -> *Run as Administrator*).
+1. Open PowerShell as Administrator (Right-click -> Run as Administrator).
 2. Navigate to the folder where the repository files are located.
 3. Run the deployment script:
    ```powershell
@@ -40,16 +40,16 @@ cd win-system-maintenance
 
 The script will:
 1. Create a secure administrative directory at `C:\ProgramData\SystemMaintenance`.
-2. Copy `DailyMaintenance.ps1` to the directory.
+2. Copy `DailyMaintenance.ps1` to that directory.
 3. Register the `DailySystemMaintenance` Scheduled Task with the required system privileges and triggers.
 
 ---
 
 ## Verification & Testing
 
-You don't have to wait until 5:00 AM to verify that the pipeline works. You can trigger a live test flight immediately.
+You can trigger a test execution immediately to verify that the pipeline is functioning.
 
-### 1. Trigger the Test Flight
+### 1. Trigger the Test Run
 In an elevated PowerShell terminal, run:
 ```powershell
 Start-ScheduledTask -TaskName "DailySystemMaintenance"
@@ -85,9 +85,9 @@ You should see logs outputting similar to:
 
 ## File Directory Map
 
-- **Active Maintenance Script:** `C:\ProgramData\SystemMaintenance\DailyMaintenance.ps1`
-- **Telemetry Log Output:** `C:\Logs\DailyMaintenance.log`
-- **Windows Task Scheduler Node:** `\DailySystemMaintenance`
+- Active Maintenance Script: `C:\ProgramData\SystemMaintenance\DailyMaintenance.ps1`
+- Telemetry Log Output: `C:\Logs\DailyMaintenance.log`
+- Windows Task Scheduler Node: `\DailySystemMaintenance`
 
 ---
 
@@ -107,4 +107,4 @@ Remove-Item -Path "C:\Logs\DailyMaintenance.log" -ErrorAction SilentlyContinue
 ---
 
 ## License
-This project is open-source and available under the [MIT License](LICENSE).
+This project is open-source and available under the MIT License.
